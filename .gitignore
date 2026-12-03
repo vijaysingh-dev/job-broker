@@ -1,0 +1,5 @@
+.archive/
+.venv/
+__pycache__/
+.cache/
+*.db
