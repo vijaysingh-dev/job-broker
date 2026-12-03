@@ -35,8 +35,8 @@ class CompleteRequest(BaseModel):
 
 
 class SearchRequest(BaseModel):
-    query: str | None = None   # a free-text question
-    log: str | None = None     # or a failed job's log
+    query: str | None = None  # a free-text question
+    log: str | None = None  # or a failed job's log
     k: int = Field(default=5, ge=1, le=20)
 
 
@@ -189,9 +189,11 @@ def build_engine(db_path: str, seed: int = 1, idle_minutes: int = 10, policy: st
 
 
 def default_app() -> FastAPI:
-    return create_app(build_engine(
-        os.environ.get("BROKER_DB", "broker.db"),
-        seed=int(os.environ.get("BROKER_SEED", 1)),
-        idle_minutes=int(os.environ.get("BROKER_IDLE_MINUTES", 10)),
-        policy=os.environ.get("BROKER_POLICY", "fair"),
-    ))
+    return create_app(
+        build_engine(
+            os.environ.get("BROKER_DB", "broker.db"),
+            seed=int(os.environ.get("BROKER_SEED", 1)),
+            idle_minutes=int(os.environ.get("BROKER_IDLE_MINUTES", 10)),
+            policy=os.environ.get("BROKER_POLICY", "fair"),
+        )
+    )

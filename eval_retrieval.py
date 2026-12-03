@@ -46,8 +46,9 @@ def main():
     ap.add_argument("--bm25-only", action="store_true")
     ap.add_argument("-v", "--verbose", action="store_true")
     args = ap.parse_args()
-    index = FailureIndex.from_file(os.path.join(DATA, "01b_failure_logs.jsonl"),
-                                   None if args.bm25_only else load_embedder())
+    index = FailureIndex.from_file(
+        os.path.join(DATA, "01b_failure_logs.jsonl"), None if args.bm25_only else load_embedder()
+    )
     with open(os.path.join(DATA, "01c_retrieval_queries.jsonl")) as f:
         queries = [json.loads(line) for line in f if line.strip()]
     print(json.dumps(evaluate(index, queries, args.verbose), indent=2))
