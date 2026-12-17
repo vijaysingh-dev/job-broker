@@ -1,0 +1,413 @@
+,user_input,retrieved_contexts,response,reference,context_precision,faithfulness,answer_relevancy,context_recall,semantic_similarity,answer_correctness
+0,What is Couchbase Autonomous Operator?,"['Introduction\n\nThe integration of Couchbase Server with cloud-native technologies, facilitated by the Couchbase Kubernetes (Autonomous) Operator provides a truly cloud-native database solution.\nThis integration empowers organizations to build and run scalable stateful applications in modern, dynamic environments such as public, private, and hybrid clouds.\nContainers, service meshes, microservices, immutable infrastructure, and declarative APIs exemplify this approach.\n\nWhat Does it Support?\n\nThe Operator can deploy and manage:\n\nCouchbase Server Enterprise Edition\n\nThe Operator is certified on the following platforms:\n\nKubernetes\n\nRed Hat OpenShift\n\nAmazon EKS\n\nGoogle GKE\n\nMicrosoft AKS\n\nFor more information on supported platforms and versions see the system requirements documentation.\n\nHow Does it Work?\n\nThe Operator extends Kubernetes by defining types that represent Couchbase clusters and resources.\nThese types are declarative; they define what the cluster should look like.\nThe Operator monitors Kubernetes for Couchbase resources, creating or updating Couchbase clusters to match the declarative specification.\n\nFor more information on what the Operator does, its behavior and its architecture see the Operator architecture concepts documentation.\n\nWhat Features Does it Provide?', 'What Features Does it Provide?\n\nThe goal of the Operator is to fully manage one or more Couchbase deployments so that you don’t need to worry about the operational complexities of running Couchbase.\nThe following is a list of the management tasks that are currently supported:\n\nCluster life-cycle\n\nCluster provisioning\n\nCluster scaling\n\nCluster upgrade\n\nCluster auto-recovery\n\nCluster configuration\n\nPersistent volumes\n\nServer groups\n\nCross data center replication (XDCR)\n\nTLS and certificate rotation\n\nUser and group management\n\nBackup and restore\n\nPrometheus monitoring\n\nEssential Reading\n\nKubernetes and the Operator are complex systems\u2009—\u2009you shouldn’t go in unprepared.\nThe following is a selection of documentation that should be read and understood fully before continuing:\n\nBest practices - understand the best way to deploy Couchbase clusters\n\nSystem requirements - understand supported platforms, software and resource requirements\n\nPublic cloud prerequisites - understand how to prepare public clouds to run the Operator\n\nCustom resource label selection - understand how Couchbase cluster specifications are built\n\nNetwork architectures - understand how to correctly configure networking for the best experience\n\nGetting Started\n\nOnce you have read the essential guides, you are ready to install the Operator and create your first Couchbase cluster.\n\nInstalling the Operator on Kubernetes\n\nInstalling the Operator on Red Hat OpenShift\n\nDeploying a Couchbase cluster', 'Couchbase Capella\n\nSelf-Managed Couchbase Server\n\nIf you haven’t already got a cluster set up, the easiest route is to sign up to a trial of Couchbase Capella,\nthen come back to this page.\nMake a note of the endpoint to connect to,\nand remember the credentials for the user that you set up.\n\nYou may want to look at one of the self-managed installation options:\n\nDeployment overview\n\nDocker Install\n\nCouchbase Autonomous Operator\n\nKubernetes\n\nOpenshift\n\nCloud Marketplace:\n\nAWS Marketplace\n\nAzure Marketplace\n\nGCP Marketplace\n\nPrerequisites\n\nThe Couchbase Python SDK aims to support Python versions in security or bug-fix (a.k.a. maintenance) status.\nIt requires Python 3.11 or later.\n\nDetails of all build dependencies are in the\nfull installation guide.\n\nThe code examples also assume:\n\nCouchbase Capella\n\nSelf-Managed Couchbase Server\n\nYou have signed up to Couchbase Capella.\n\nYou have created your own bucket, or loaded the Travel Sample dataset.\nNote, the Travel Sample dataset is installed automatically by the Capella free trial.\n\nA user is created with permissions to access the cluster (at least Application Access permissions).\nSee the Capella connection page for more details.', 'Installing the Operator on Kubernetes\n\nInstalling the Operator on Red Hat OpenShift\n\nDeploying a Couchbase cluster\n\nConnecting to the Couchbase web console\n\nFinding Your Way Around\n\nThe documentation is organized into easy to navigate sections that are targeted to specific users.\nThe sections are defined as follows:\n\nGetting Started\n\nImportant platform information and best practice guidelines must be read before proceeding.\nThis section is also the home of quick-start installation guides.\n\nLearn\n\nHigh level architectural documentation and feature descriptions.\nThis section should be read if you wish to correctly plan and size your Couchbase clusters before deployment.\n\nManage\n\nSimple how-to guides.\nThis section documents how to configure your Couchbase cluster resources with simple copy and paste style tutorials.\n\nReference\n\nDetailed resource and component guides.\nThis section details low-level functionality of all the resources and fields exposed to the user, their formats and constraints.\nIndividual Operator containers and tools are fully documented with detailed command line argument manuals.\n\nTutorials']","The Couchbase Autonomous Operator is a tool that integrates Couchbase Server with cloud-native technologies, specifically Kubernetes. It extends Kubernetes by defining types that represent Couchbase clusters and resources, allowing for the deployment and management of Couchbase Server Enterprise Edition. The Operator automates various management tasks such as cluster life-cycle management, provisioning, scaling, upgrades, auto-recovery, configuration, and more. It is certified on platforms like Kubernetes, Red Hat OpenShift, Amazon EKS, Google GKE, and Microsoft AKS. The goal of the Operator is to simplify the operational complexities of running Couchbase by managing deployments declaratively.","Couchbase Autonmous Operator is an integration of Couchbase Server with open source Kubernetes and Red Hat OpenShift thatenables you to automate the management of common Couchbase tasks such as the configuration, creation, scaling, and recovery of Couchbase clusters",0.99999999995,1.0,0.9801601943202786,0.5,0.9555275760060047,0.5513818940015012
+1,How can I connect to Couchbase Capella using the Python SDK?,"['Couchbase Capella\n\nSelf-Managed Couchbase Server\n\nIf you haven’t already got a cluster set up, the easiest route is to sign up to a trial of Couchbase Capella,\nthen come back to this page.\nMake a note of the endpoint to connect to,\nand remember the credentials for the user that you set up.\n\nYou may want to look at one of the self-managed installation options:\n\nDeployment overview\n\nDocker Install\n\nCouchbase Autonomous Operator\n\nKubernetes\n\nOpenshift\n\nCloud Marketplace:\n\nAWS Marketplace\n\nAzure Marketplace\n\nGCP Marketplace\n\nPrerequisites\n\nThe Couchbase Python SDK aims to support Python versions in security or bug-fix (a.k.a. maintenance) status.\nIt requires Python 3.11 or later.\n\nDetails of all build dependencies are in the\nfull installation guide.\n\nThe code examples also assume:\n\nCouchbase Capella\n\nSelf-Managed Couchbase Server\n\nYou have signed up to Couchbase Capella.\n\nYou have created your own bucket, or loaded the Travel Sample dataset.\nNote, the Travel Sample dataset is installed automatically by the Capella free trial.\n\nA user is created with permissions to access the cluster (at least Application Access permissions).\nSee the Capella connection page for more details.', 'Couchbase Capella uses Roles to control user access to cluster resources.\nFor the purposes of this guide, you can use the Organization Owner role automatically assigned to your account during installation of the Capella cluster.\nIn production, Couchbase strongly recommends setting up users with more granular access roles as a best practice for data security.\n\nCouchbase Server is installed and accessible locally.\n\nYou have created your own bucket, or loaded the Travel Sample dataset using the Web interface.\n\nA user is created with permissions to access your cluster (at least Application Access permissions).\nSee Manage Users, Groups and Roles for more details.\n\nCouchbase Server uses Role-Based Access Control (RBAC) to control access to cluster resources.\nIn this guide we suggest using the Full Admin role created during setup of your local Couchbase Server cluster.\nIn production, Couchbase strongly recommends setting up users with more granular access roles as a best practice for data security.\n\nInstallation\n\nGiven the above prerequisites, create a virtual environment and use pip to install the SDK:\n\n$ python3 -m venv .venv\n$ source .venv/bin/activate\n$ python -m pip install couchbase\n\nOn Windows, activate it with .venv\\Scripts\\activate instead.\n\nDetails of all build dependencies and platform variations are in the\nfull installation guide.\nThe compatibility guide lists compatible OSs and Python versions.\n\nIDE Plugins', '# Connect options - authentication\nauth = PasswordAuthenticator(username, password)\n\n# get a reference to our cluster\noptions = ClusterOptions(auth)\n# Sets a pre-configured profile called ""wan_development"" to help avoid latency issues\n# when accessing Capella from a different Wide Area Network\n# or Availability Zone(e.g. your laptop).\noptions.apply_profile(\'wan_development\')\ncluster = Cluster.connect(f\'couchbases://{endpoint}\', options)\n\n# Wait until the cluster is ready for use.\ncluster.wait_until_ready(timedelta(seconds=35))\n\nNote, the client certificate for connecting to a Capella cluster is included in the SDK installation.\n\n# Update this to your cluster\nusername = ""Administrator""\npassword = ""password""\nbucket_name = ""travel-sample""\n# User Input ends here.\n\n# Connect options - authentication\nauth = PasswordAuthenticator(\n    username,\n    password,\n)\n\n# Get a reference to our cluster\n# NOTE: For non-TLS/SSL connection use \'couchbase://<your-ip-address>\' instead\ncluster = Cluster.connect(\'couchbases://your-ip\', ClusterOptions(auth))\n\n# Wait until the cluster is ready for use.\ncluster.wait_until_ready(timedelta(seconds=5))\n\nwait_until_ready is an optional call,\nbut it is good practice to use it.\nMaking connections, and opening resources such as buckets, is asynchronous\u2009—\u2009that is, the cluster.bucket call (below) returns immediately and proceeds in the background.\nwaitUntilReady ensures that the bucket resource is fully loaded before proceeding.', 'IDE Plugins\n\nTo make development easier, Couchbase plugins are available for VSCode and the IntelliJ family of IDEs and editors.\nFor links and more information on these and other integrations across the Python ecosystem,\ncheck out the Integrations & Ecosystem page.\n\nGrab the Code\n\nIf you’re all set up and in a real hurry, just grab this code sample and add in your Capella details.\n\nComplete Hello World code sample [Click to open or collapse the listing]\n\ninclude::devguide:example$python/cloud.py[]\n\nOtherwise, read on as we introduce the CRUD API and connection to Capella or self-managed Couchbase Server.\n\nThere’s a View link to the complete sample code on GitHub above each of the snippets on the page, and a Copy icon to grab just the snippet shown.\n\nConnect to your Database\n\nConnect to your Couchbase Capella operational cluster (or your local Couchbase Cluster, if you are trying out self-managed Couchbase).\n\nCouchbase Capella\n\nSelf-Managed Couchbase Server\n\n# Update this to your cluster\nendpoint = ""--your-instance--.dp.cloud.couchbase.com""\nusername = ""username""\npassword = ""Password!123""\nbucket_name = ""travel-sample""\n# User Input ends here.\n\n# Connect options - authentication\nauth = PasswordAuthenticator(username, password)']","To connect to Couchbase Capella using the Python SDK, follow these steps:
+
+1. **Set Up Prerequisites**: Ensure you have Python 3.11 or later installed. Create a virtual environment and install the Couchbase Python SDK using pip:
+
+   ```bash
+   $ python3 -m venv .venv
+   $ source .venv/bin/activate
+   $ python -m pip install couchbase
+   ```
+
+   On Windows, activate the virtual environment with `.venv\Scripts\activate`.
+
+2. **Prepare Connection Details**: Gather your Couchbase Capella connection details, including the endpoint, username, password, and bucket name.
+
+3. **Connect to the Cluster**: Use the following code to connect to your Couchbase Capella cluster:
+
+   ```python
+   from couchbase.cluster import Cluster, ClusterOptions
+   from couchbase.auth import PasswordAuthenticator
+   from datetime import timedelta
+
+   # Update this to your cluster details
+   endpoint = ""--your-instance--.dp.cloud.couchbase.com""
+   username = ""username""
+   password = ""Password!123""
+   bucket_name = ""travel-sample""
+
+   # Connect options - authentication
+   auth = PasswordAuthenticator(username, password)
+
+   # Get a reference to our cluster
+   options = ClusterOptions(auth)
+   # Apply a pre-configured profile to help avoid latency issues
+   options.apply_profile('wan_development')
+   cluster = Cluster.connect(f'couchbases://{endpoint}', options)
+
+   # Wait until the cluster is ready for use
+   cluster.wait_until_ready(timedelta(seconds=35))
+   ```
+
+4. **Access the Bucket**: Once connected, you can access your bucket and perform operations:
+
+   ```python
+   bucket = cluster.bucket(bucket_name)
+   collection = bucket.default_collection()
+   ```
+
+This setup ensures you are connected to your Couchbase Capella cluster and ready to perform database operations.","To connect to Couchbase Capella, be sure to get the correct endpoint as well as user, password, and bucket name. The certificate for connecting to Capella is included in the 4.1 Python SDK.
+from datetime import timedelta
+
+# needed for any cluster connection
+from couchbase.auth import PasswordAuthenticator
+from couchbase.cluster import Cluster
+# needed for options -- cluster, timeout, SQL++ (N1QL) query, etc.
+from couchbase.options import (ClusterOptions, ClusterTimeoutOptions,
+                               QueryOptions)
+
+
+# Update this to your cluster
+endpoint = ""--your-instance--.dp.cloud.couchbase.com""
+username = ""username""
+password = ""Password!123""
+bucket_name = ""travel-sample""
+# User Input ends here.
+
+# Connect options - authentication
+auth = PasswordAuthenticator(username, password)
+
+# get a reference to our cluster
+options = ClusterOptions(auth)
+# Sets a pre-configured profile called ""wan_development"" to help avoid latency issues
+# when accessing Capella from a different Wide Area Network
+# or Availability Zone(e.g. your laptop).
+options.apply_profile('wan_development')
+cluster = Cluster('couchbases://{}'.format(endpoint), options)
+
+# Wait until the cluster is ready for use.
+cluster.wait_until_ready(timedelta(seconds=5))
+
+# get a reference to our bucket
+cb = cluster.bucket(bucket_name)
+
+cb_coll = cb.scope(""inventory"").collection(""airline"")
+
+
+
+def upsert_document(doc):
+    print(""
+Upsert CAS: "")
+    try:
+        # key will equal: ""airline_8091""
+        key = doc[""type""] + ""_"" + str(doc[""id""])
+        result = cb_coll.upsert(key, doc)
+        print(result.cas)
+    except Exception as e:
+        print(e)
+
+# get document function
+
+
+def get_airline_by_key(key):
+    print(""
+Get Result: "")
+    try:
+        result = cb_coll.get(key)
+        print(result.content_as[str])
+    except Exception as e:
+        print(e)
+
+# query for new document by callsign
+
+
+def lookup_by_callsign(cs):
+    print(""
+Lookup Result: "")
+    try:
+        inventory_scope = cb.scope('inventory')
+        sql_query = 'SELECT VALUE name FROM airline WHERE callsign = $1'
+        row_iter = inventory_scope.query(
+            sql_query,
+            QueryOptions(positional_parameters=[cs]))
+        for row in row_iter:
+            print(row)
+    except Exception as e:
+        print(e)
+
+
+airline = {
+    ""type"": ""airline"",
+    ""id"": 8091,
+    ""callsign"": ""CBS"",
+    ""iata"": None,
+    ""icao"": None,
+    ""name"": ""Couchbase Airways"",
+}
+
+upsert_document(airline)
+
+get_airline_by_key(""airline_8091"")
+
+lookup_by_callsign(""CBS"")
+",0.999999999975,0.8695652173913043,0.9934401981411601,0.1111111111111111,0.8974573919639655,0.5115983905441829
+2,I get an UnambiguousTimeoutError when trying to connect to Couchbase Capella. What could be the issue?,"['Couchbase Capella\n\nSelf-Managed Couchbase Server\n\nIf you haven’t already got a cluster set up, the easiest route is to sign up to a trial of Couchbase Capella,\nthen come back to this page.\nMake a note of the endpoint to connect to,\nand remember the credentials for the user that you set up.\n\nYou may want to look at one of the self-managed installation options:\n\nDeployment overview\n\nDocker Install\n\nCouchbase Autonomous Operator\n\nKubernetes\n\nOpenshift\n\nCloud Marketplace:\n\nAWS Marketplace\n\nAzure Marketplace\n\nGCP Marketplace\n\nPrerequisites\n\nThe Couchbase Python SDK aims to support Python versions in security or bug-fix (a.k.a. maintenance) status.\nIt requires Python 3.11 or later.\n\nDetails of all build dependencies are in the\nfull installation guide.\n\nThe code examples also assume:\n\nCouchbase Capella\n\nSelf-Managed Couchbase Server\n\nYou have signed up to Couchbase Capella.\n\nYou have created your own bucket, or loaded the Travel Sample dataset.\nNote, the Travel Sample dataset is installed automatically by the Capella free trial.\n\nA user is created with permissions to access the cluster (at least Application Access permissions).\nSee the Capella connection page for more details.', ""Couldn’t look up\n\nERROR:couchbase.connection:[2302468477383294429] <8676842d-4e8b-4c5b-a44f-e0886f8c0bc1.dp.cloud.couchbase.com:18091> (SOCK=a95ae0d1210d3132) Couldn't look up 8676842d-4e8b-4c5b-a44f-e0886f8c0bc1.dp.cloud.couchbase.com (nodename nor servname provided, or not known) [EAI=8] (L:503)\n\nFailed to establish connection\n\nERROR:couchbase.connection:[2302468477383294429] <8676842d-4e8b-4c5b-a44f-e0886f8c0bc1.dp.cloud.couchbase.com:18091> (SOCK=a95ae0d1210d3132) Failed to establish connection: LCB_ERR_UNKNOWN_HOST (1049), os errno=0 (L:164)\n\nConnection to REST API failed\n\nERROR:couchbase.htconfig:[2302468477383294429] Connection to REST API failed with LCB_ERR_UNKNOWN_HOST (1049) (os errno = 0) (L:309)\n\nProvider 'HTTP' failed\n\nINFO:couchbase.confmon:[2302468477383294429] Provider 'HTTP' failed: LCB_ERR_UNKNOWN_HOST (1049) (L:196)\n\nFurther Reading\n\nOur practical look at error handling with the SDK.\n\nDiscussion document on handling exceptions.\n\nFurther reference material in the API Guide."", '# Connect options - authentication\nauth = PasswordAuthenticator(username, password)\n\n# get a reference to our cluster\noptions = ClusterOptions(auth)\n# Sets a pre-configured profile called ""wan_development"" to help avoid latency issues\n# when accessing Capella from a different Wide Area Network\n# or Availability Zone(e.g. your laptop).\noptions.apply_profile(\'wan_development\')\ncluster = Cluster.connect(f\'couchbases://{endpoint}\', options)\n\n# Wait until the cluster is ready for use.\ncluster.wait_until_ready(timedelta(seconds=35))\n\nNote, the client certificate for connecting to a Capella cluster is included in the SDK installation.\n\n# Update this to your cluster\nusername = ""Administrator""\npassword = ""password""\nbucket_name = ""travel-sample""\n# User Input ends here.\n\n# Connect options - authentication\nauth = PasswordAuthenticator(\n    username,\n    password,\n)\n\n# Get a reference to our cluster\n# NOTE: For non-TLS/SSL connection use \'couchbase://<your-ip-address>\' instead\ncluster = Cluster.connect(\'couchbases://your-ip\', ClusterOptions(auth))\n\n# Wait until the cluster is ready for use.\ncluster.wait_until_ready(timedelta(seconds=5))\n\nwait_until_ready is an optional call,\nbut it is good practice to use it.\nMaking connections, and opening resources such as buckets, is asynchronous\u2009—\u2009that is, the cluster.bucket call (below) returns immediately and proceeds in the background.\nwaitUntilReady ensures that the bucket resource is fully loaded before proceeding.', '# 707 InvalidCiphertext\n\nRaised when decryption fails due to malformed input, integrity check failure, etc.\n\nConnecting to Cloud\n\nAlthough  the SDK and client application should be located in the same LAN-like environment (or cloud availability zone), and this is the only network configuration supported, we recognise that this set-up may not be possible during development.\nIn particular, you may be developing against Couchbase Capella from a laptop in a small or home office, where DNS-SRV may cause problems.\n\nIn order for your application to connect to your cloud, Capella creates a special kind of DNS record, called a Service record, or DNS-SRV record.\nDNS SRV records are widely supported and used frequently in systems like XMPP, and Kubernetes services.\nOccasionally, some DNS providers can run into issues with large DNS SRV records.\nThis can manifest as a host not found issue.\nThe actual problem is (a typically older) DNS server that cannot handle large responses which converts the error to host not found.\nThis has frequently been observed when working from home with a service provider router that embeds a caching DNS Server.\n\nBelow is a list of log messages that you may see if you hit DNS SRV issues.\nThese examples have been created in the circumstance that the SRV record is too long for the DNS provider to handle,\nand are included here so that they are findable by search, and you can then go to our cloud connection troubleshooting page.\n\nCouldn’t look up']","An `UnambiguousTimeoutError` typically indicates that a request to the Couchbase cluster has timed out before it could be completed. This can happen due to several reasons:
+
+1. **Network Latency**: If there is significant network latency between your application and the Couchbase Capella cluster, it might cause requests to time out. Ensure that your application is in the same LAN-like environment or cloud availability zone as the Capella cluster to minimize latency.
+
+2. **Cluster Configuration**: Ensure that your cluster is properly configured and that all nodes are healthy and responsive. Any issues with the cluster nodes can lead to timeouts.
+
+3. **Resource Constraints**: If the cluster is under heavy load or if there are resource constraints (CPU, memory), it might not be able to process requests in a timely manner, leading to timeouts.
+
+4. **DNS Issues**: If you are developing from a location with DNS issues, such as a home office, ensure that your DNS provider can handle large DNS SRV records. DNS issues can manifest as connection problems.
+
+5. **SDK Configuration**: Check your SDK configuration to ensure that it is set up correctly. Make sure you are using the correct connection string and authentication details.
+
+6. **Timeout Settings**: Review the timeout settings in your SDK configuration. You might need to increase the timeout duration to accommodate network conditions or cluster load.
+
+If the issue persists, you may want to consult the Couchbase documentation or support for further troubleshooting steps.","UnambiguousTimeout is raised when a timeout occurs and we are confident that the operation could not have succeeded. This normally would occur because we received confident failures from the server, or never managed to successfully dispatch the operation. It can occur due to network latencies, DNS issues, TLS configuration issues or Timeout settings in the SDK configuration. To diagnose the issue, it is recommended to run SDK Doctor.",0.499999999975,0.6153846153846154,0.8932145855910325,0.0,0.8833232342942476,0.4935580813008347
+3,How can I perform Vector Search in Python?,"['Here is the Hyperscale Index example,\nwrapped inside the Python SDK Query API.\n\nHyperscale Index Example\n\nstatement = (\n    ""SELECT d.id, d.question, d.wanted_similar_color_from_search, ""\n    ""ARRAY_CONCAT(d.couchbase_search_query.knn[0].vector[0:4], [\'...\']) AS vector ""\n    ""FROM `vector-sample`.`color`.`rgb-questions` AS d ""\n    ""WHERE d.id = \'#87CEEB\';""\n)\nresult = cluster.query(statement, QueryOptions(metrics=True))\n\nfor row in result.rows():\n    print(f""Found match: {row}"")\n\nParameterizing the query, as with regular queries, will allow the reuse of the Query Plan.\nThis can be more efficient, unless you are doing a lot of optimization to your query.\n\nParameterized Vector Query\n\nstatement = (\n    ""SELECT d.id, d.question, d.wanted_similar_color_from_search, ""\n    ""ARRAY_CONCAT(d.couchbase_search_query.knn[0].vector[0:4], [\'...\']) AS vector ""\n    ""FROM `vector-sample`.`color`.`rgb-questions` AS d ""\n    ""WHERE d.id = $id;""\n)\nresult = cluster.query(statement, QueryOptions(named_parameters={\'id\': \'#87CEEB\'}))\n\nfor row in result.rows():\n    print(f""Found match: {row}"")\n\nVector Search With the Search Service\n\nVector search is also implemented using Search Indexes, and can be combined with traditional full text search queries.\nVector embeddings can be an array of floats or a base64 encoded string.\n\nPrerequisites\n\nCouchbase Server 7.6.0\n(7.6.2 for base64-encoded vectors)\u2009—\u2009or a Capella Operational cluster.\n\nExamples\n\nSingle vector query', 'Vector Search\n\nVector Search from the SDK, to enable AI integration, semantic search, and use of RAG frameworks.\n\nVector Search has been available in Couchbase Capella Operational and self-managed Server since version 7.6, using the Couchbase Search Service.\nVersion 8.0 introduces vector query using Global Secondary Indexes (GSI), the Query Service index\u2009—\u2009using either a fast Hyperscale index, or a composite index to combine scalar queries with semantic search.\n\nFor fast and scalable vector queries, use one of the above two GSI choices\u2009—\u2009detailed in the next section.\nIf you don’t require the speed and scale of vector query with GSI, or need to combine vector, geo-spatial search, range search, and traditional fuzzy text searches, then consider Vector Search With the Search Service.\n\nVector Search With the Query Service and GSI\n\nFrom the SDK, a vector query using GSI is the same as any other query.\nHowever, you will need to build one or more indexes.\n\nPrerequisites\n\nCouchbase Server 8.0.0 or newer\u2009—\u2009or a recent Capella instance.\n\nYour chosen vector index\u2009—\u2009hyperscale or composite.\n\nYou will need to refer to the Use Vector Indexes for AI Applications pages for a full discussion of using Vector Indexes with Vector Queries.\nIn particular, you will need to create a Vector Index.\n\nExamples\n\nThe Use Vector Indexes for AI Applications pages contain examples using both hyperscale and compound indexes.\n\nHere is the Hyperscale Index example,\nwrapped inside the Python SDK Query API.', 'Prerequisites\n\nCouchbase Server 7.6.0\n(7.6.2 for base64-encoded vectors)\u2009—\u2009or a Capella Operational cluster.\n\nExamples\n\nSingle vector query\n\nIn this first example we are performing a single vector query:\n\n# NOTE: new imports needed for vector search\nfrom couchbase.vector_search import VectorQuery, VectorSearch\n\nvector_search = VectorSearch.from_vector_query(VectorQuery(\'vector_field\',\n                                                           query_vector))\nrequest = search.SearchRequest.create(vector_search)\nresult = scope.search(\'vector-index\', request)\n\nLet’s break this down.\nWe create a SearchRequest, which can contain a traditional FTS query SearchQuery and/or the new VectorSearch.\nHere we are just using the latter.\n\nThe VectorSearch allows us to perform one or more VectorQuery s.\n\nThe VectorQuery itself takes the name of the document field that contains embedded vectors (""vector_field"" here), plus actual vector query in the form of a float[].\n\n(Note that Couchbase itself is not involved in generating the vectors, and these will come from an external source such as an embeddings API.)\n\nFinally we execute the SearchRequest against the FTS index ""travel-sample-index"", which has previously been setup to vector index the ""vector_field"" field.\n\nThis happens to be a scoped index so we are using scope.search().\nIf it was a global index we would use cluster.search() instead\u2009—\u2009see [Scoped vs Global Indexes].\n\nIt returns the same SearchResult detailed on the Search page.', ""Simple Match\n\nVectorQuery.create(field_name, vector, num_candidates=num_candidates, prefilter=MatchQuery('primary', field='color_wheel_pos'))\n\nNote that num_candidates sets how many similar vectors are returned.\nIf it is not set, then the Cluster’s default of 3 will be used\u2009—\u2009this corresponds with k on the Server side, for K-Nearest Neighbors.\n\nThe prefilter can be any Search Query\u2009—\u2009from a simple match, as above, to a string query:\n\nString Query\n\nprefilter = search.QueryStringQuery('+description:sea -color_hex:fff5ee')\nvector_query = VectorQuery.create('vector_field',\n                                  query_vector,\n                                  num_candidates=3,\n                                  prefilter=prefilter)\nvector_search = VectorSearch.from_vector_query(vector_query)\nrequest = search.SearchRequest.create(vector_search)\nresult = scope.search('vector-index', request)\n\nSee the API reference.\n\nMultiple vector queries\n\nYou can run multiple vector queries together:\n\nrequest = search.SearchRequest.create(VectorSearch([\n    VectorQuery.create('vector_field',\n                       query_vector,\n                       num_candidates=2,\n                       boost=0.3),\n    VectorQuery.create('vector_field',\n                       another_query_vector,\n                       num_candidates=5,\n                       boost=0.7)\n]))\nresult = scope.search('vector-index', request)""]","To perform Vector Search in Python using Couchbase, you can use the Couchbase SDK. Here's a basic example of how to perform a single vector query:
+
+1. **Import necessary modules**:
+   ```python
+   from couchbase.vector_search import VectorQuery, VectorSearch
+   from couchbase.search import SearchRequest
+   ```
+
+2. **Create a VectorSearch object**:
+   ```python
+   vector_search = VectorSearch.from_vector_query(VectorQuery('vector_field', query_vector))
+   ```
+
+3. **Create a SearchRequest**:
+   ```python
+   request = SearchRequest.create(vector_search)
+   ```
+
+4. **Execute the search**:
+   ```python
+   result = scope.search('vector-index', request)
+   ```
+
+In this example:
+- `'vector_field'` is the name of the document field containing embedded vectors.
+- `query_vector` is the actual vector query in the form of a float array.
+- `'vector-index'` is the name of the FTS index set up to vector index the `'vector_field'`.
+
+This will return a `SearchResult` containing the results of the vector search. You can also combine vector queries with traditional full-text search queries if needed.","
+In this first example we are performing a single vector query:
+# NOTE: new imports needed for vector search
+from couchbase.vector_search import VectorQuery, VectorSearch
+
+vector_search = VectorSearch.from_vector_query(VectorQuery('vector_field',
+                                                           query_vector))
+request = search.SearchRequest.create(vector_search)
+result = scope.search('vector-index', request)
+
+Let’s break this down. We create a SearchRequest, which can contain a traditional FTS query SearchQuery and/or the new VectorSearch. Here we are just using the latter.
+
+The VectorSearch allows us to perform one or more VectorQuery s.
+
+The VectorQuery itself takes the name of the document field that contains embedded vectors (""vector_field"" here), plus actual vector query in the form of a float[].
+
+(Note that Couchbase itself is not involved in generating the vectors, and these will come from an external source such as an embeddings API.)
+
+Finally we execute the SearchRequest against the FTS index ""vector-index"", which has previously been setup to vector index the ""vector_field"" field.
+
+This happens to be a scoped index so we are using scope.search(). If it was a global index we would use cluster.search() instead - see Scoped vs Global Indexes.
+
+It returns the same SearchResult detailed earlier.
+
+",0.999999999975,1.0,0.9311551466690807,0.875,0.9375301873146198,0.7968825468286549
+4,How can I whitelist an IP in Capella?,"['Configure Allowed IP Addresses\n\n    Capella Operational\n\nBefore a client can connect to the cluster, you must add the client’s IP address to the cluster’s Allowed IP list.\n\nCouchbase Capella only allows clusters to connect to trusted IP addresses.\nEach cluster has a configurable Allowed IP list that can include up to 75 entries.\nEach entry can be a single IP address or an IP address space in ipv4 format.\n\nFor example, you could set a specific allowed IP address, like 141.193.213.10 or a range using a CIDR block like 141.193.213.0/24.\n\nYou can set any IP address on this list to have a specific expiration time for temporary access or be permanent.\nCapella automatically denies any connection attempts to and from an IP not in the allowed IP list.\n\nPrerequisites\n\nYou must have the Organization Owner, Project Owner, or Cluster Manager role to view or update the list of allowed IP addresses on your cluster.\n\nView Allowed IP Addresses for a Cluster\n\nTo view the current allowed IP addresses for your cluster:\n\nIn the navigation breadcrumbs in the Capella UI, do 1 of the following:\n\nClick your organization name and go to Operational.\n\nClick your current project name or search for a project and go to Operational.\n\nExpand the cluster breadcrumb and search for a cluster.\n\nSelect your cluster.\n\nGo to Settings\xa0 Allowed IP Addresses.\n\nThis Allowed IP summary displays the following information about each IP:\n\nInformation\nDescription\n\nIP Address/CIDR block', 'This can help inform other users in your organization about why the IP address is being allowed.\n\nComments cannot exceed 128 characters.\n\nTo save and add the allowed IP address or CIDR block, click Add Allowed IP.\n\nIt can take a few minutes for your cluster to start allowing connections from a new allowed IP address.\nIf you try to immediately connect to your cluster from a newly allowed IP, your connection may be blocked.\n\nEdit an Allowed IP Address\n\nYou cannot make changes to an existing allowed IP address.\nTo change the configuration for an allowed IP, delete the IP address and add it again.\n\nDelete an Allowed IP Address\n\nIn the navigation breadcrumbs in the Capella UI, do 1 of the following:\n\nClick your organization name and go to Operational.\n\nClick your current project name or search for a project and go to Operational.\n\nExpand the cluster breadcrumb and search for a cluster.\n\nSelect your cluster.\n\nGo to Settings\xa0 Allowed IP Addresses.\n\nIn the list of allowed IP addresses, next to the entry you want to delete, click the trashcan.\n\nConfirm that you want to delete the allowed IP address.\n\nClick Delete Allowed IP.\n\nAfter you delete an allowed IP, it can take a few minutes for the cluster to begin rejecting traffic from that address.\n\nSee Also\n\nConnect to Your Cluster\n\nConfigure Cluster Credentials', 'Expand the cluster breadcrumb and search for a cluster.\n\nSelect your cluster.\n\nGo to Settings\xa0 Allowed IP Addresses.\n\nClick Add Allowed IP.\n\nEnter the IP address or CIDR block range in ipv4 format that you want to have access to your cluster:\n\nClick Add Current IP Address to populate the Allowed IP / CIDR Block field with the external IP address of your current device.\n\nClick Allow Access from Anywhere to allow all IP addresses to connect to your cluster.\n\nThis option adds the IP address 0.0.0.0/0 as an allowed IP on your cluster.\n\nCouchbase does not recommend allowing access from all IP addresses on production clusters.\n\nEnter an IP address or IP address range in ipv4 CIDR notation in the Allowed IP / CIDR Block field.\n\nYou can get the external IP address for a device from:\n\nYour networking or router configuration\n\nA DNS lookup, using a command like nslookup myip.opendns.com\n\nAn external service or website that identifies your IP address\n\nIn the Time to retain list, choose how long you want Capella to retain the allowed IP address and allow connections from it to your cluster.\n\nAfter your chosen amount of time has passed, the IP address entry expires, and the cluster stops taking connections from the IP address.\n\n(Optional) In the Comment field, add a comment about the allowed IP address entry.\n\nThis can help inform other users in your organization about why the IP address is being allowed.\n\nComments cannot exceed 128 characters.', 'This Allowed IP summary displays the following information about each IP:\n\nInformation\nDescription\n\nIP Address/CIDR block\n\nThe allowed IP address or address space.\n\nStatus\n\nThe current status of the allowed IP, which can include the following:\n\nActive: The allowed IP address is active.\nAn IP with this status can connect to and from the current cluster.\n\nPending: The allowed IP address is not yet active.\nAn IP with this status is in the process of becoming active.\n\nFailed: The allowed IP address is in a failed state.\nAn IP with this status failed to activate and needs to be deleted and recreated.\n\nExpired: The allowed IP address was configured as temporary and has expired.\nAn IP with this status is currently disallowed and needs to be deleted and recreated to be allowed again.\n\nExpiration\n\nThe expiration date and time of a temporary allowed IP.\n\nType\n\nThe type of allowed IP, which is either Temporary or Permanent.\n\nComment\n\nThe comment included with the allowed IP.\n\nA Trash icon displayed at the end of each row can delete an allowed IP.\n\nAdd an Allowed IP Address\n\nIn the navigation breadcrumbs in the Capella UI, do 1 of the following:\n\nClick your organization name and go to Operational.\n\nClick your current project name or search for a project and go to Operational.\n\nExpand the cluster breadcrumb and search for a cluster.\n\nSelect your cluster.\n\nGo to Settings\xa0 Allowed IP Addresses.\n\nClick Add Allowed IP.']","To whitelist an IP in Couchbase Capella, you need to add it to the Allowed IP list for your cluster. Here’s how you can do it:
+
+1. In the Capella UI, navigate to your organization or project and go to the Operational section.
+2. Expand the cluster breadcrumb and search for your cluster.
+3. Select your cluster.
+4. Go to Settings and then Allowed IP Addresses.
+5. Click on ""Add Allowed IP.""
+6. Enter the IP address or CIDR block range in IPv4 format that you want to allow access to your cluster.
+   - You can click ""Add Current IP Address"" to automatically populate the field with the external IP address of your current device.
+   - Alternatively, click ""Allow Access from Anywhere"" to allow all IP addresses to connect to your cluster (not recommended for production clusters).
+7. Choose how long you want Capella to retain the allowed IP address in the ""Time to retain"" list.
+8. Optionally, add a comment about the allowed IP address entry for informational purposes.
+9. Click ""Add Allowed IP"" to save the changes.
+
+It may take a few minutes for your cluster to start allowing connections from the newly added IP address.","
+Allowed IPs can be viewed and managed from the cluster maintenance page:
+
+Select the project containing the cluster from the project list.
+
+Select the cluster you wish to examine from the Operational Clusters screen.
+
+Select the Settings tab, then Networking from the left-hand menu.
+",0.9999999999,1.0,0.947207658076669,0.0,0.8420754908069125,0.21051887270172812
+5,What are the new additions to SQL++ in Couchbase Server 7.6?,"['New Features and Enhancements in 7.6.11\n\nNew Metric to Detect Unstable Nodes\n\nCouchbase Server 7.6.11 introduces a new metric, cm_node_unreachable_total, to help you monitor for unstable nodes in your cluster.\nAn unstable node periodically becomes unavailable but recovers before the auto failover timeout expires.\nThis metric counts the number of times a node has been unable to reach another node in the cluster.\nBy monitoring it, you can identify nodes that are having issues before they become unavailable for long enough to be automatically failed over.\n\nSee Unstable Nodes for more information about using this metric to identify unstable nodes.\n\nNew Features and Enhancements in 7.6.10\n\nThe following new features are provided in this release.\n\nQuery Service\n\nMB-69387:\nCouchbase Server 7.6.10 now includes an auto-reprepare feature for PREPARE statements.\nWhen enabled, a prepared statement automatically updates its query plan whenever GSI metadata version changes, ensuring it always uses newer, more efficient indexes as they become available.\nFor more information, see PREPARE.\n\nNew Features and Enhancements in 7.6.6\n\nThe following new features are provided in this release.\n\nThe following new platforms are supported.\n\nWindows Server 2025\n\nXDCR', 'SDKs\n\nAlongside Version 7.6.2, Couchbase announces the 1.0.0 GA release of the C++ SDK.\nThis SDK has been long used as the core of our\nNode.js,\nPHP,\nPython, and\nRuby SDKs,\nto handle communicating with the cluster over Couchbase’s binary protocols.\nand is now released as a full, standalone SDK for applications needing the speed of C++.\n\nVersion 7.6.2 adds the ability to use multi-document ACID transactions with binary documents, alongside the current handling of JSON documents.\nThis feature is initially implemented in the C++ and Java SDKs.\n\nTools\n\nFrom version 7.6.2, the Couchbase Server tools package includes the cbq shell, alongside the previously-provided tools such as cbimport, cbexport, and cbbackupmgr.\nFor details, see CLI Reference.\n\nNew Features and Enhancements in 7.6.0\n\nThe following new features are provided in this release.\n\nPlatform Support\n\nCouchbase Server 7.6 adds support for the following platforms:\n\nAlma Linux 9\n\nDebian Linux 12 (Bookworm)\n\nRocky Linux 9\n\nmacOS 13 ""Ventura""\n\nmacOS 14 ""Sonoma""\n\nSee Supported Platforms for a full list of supported platforms.\n\nIn response to\nCVE-2023-5363 and\n CVE-2023-5678,\n OpenSSL upgraded to version\xa03.1.4.', 'In Couchbase Server Versions 7.6.0 and 7.6.1, enabling file-based index rebalance prevented you from controlling which Index Service nodes contain an index.\nVersion 7.6.2 removes this restriction.\nYou can now use the WITH <node> clause of the CREATE INDEX SQL++ statement when your cluster has file-based index rebalancing enabled.\nSee learn:clusters-and-availability/rebalance-and-index-service.adoc#index-rebalance-methods for more information.\n\nYou still cannot use the WITH <node> clause with the ALTER INDEX statement when your cluster has file-based index rebalancing enabled.\n\nSearch Service\n\nVersion 7.6.2 adds multiple improvements to the Search Service, including Vector Search:\n\nVector Search now automatically adds a match_none query object to your Vector Search queries.\nThis means you can run a pure Vector Search without adding a query object to your JSON Search request.\n\nThe total dimension support for Vector Search has been increased from 2048 to 4096 array elements.\n\nVector Search now supports vectors encoded as efficiently compressed base64 strings.\n\nAdd a base64-encoded vector to your Search index with the new vector_base64 field data type, then use the vector_base64 object in your Search request.\n\nUse the Couchbase Server Web Console to edit and generate a full curl command for a Search request, with a new built-in code editor.\nUse the curl command to run a Search query with the Search REST API.', 'Querying Vector Indexes (REST and UI via a JSON object/fragment, Couchbase SDKs, and SQL++)\n\nSQL++/N1QL integration\n\nThird-party framework integration: LangChain (later LlamaIndex + others)\n\nFull support for Replicas Partitions and file-based Rebalance\n\nVector Search is currently only supported on Couchbase Server 7.6.0 deployments running on Linux platforms.\nmacOS and Windows platforms are not supported.\n\nFor more information about vector search, see Use Vector Search for AI Applications\n\nCouchbase Server 7.6 introduces Scoped Index Naming\nas an optional part of the WHERE clause in an SQL++ statement.\nFor more information, see SEARCH function arguments\n\nData Service\n\nIntroduces KV Range Scan, used to retrieve all documents in a specified range directly from the Data service.\nNote that in this initial version, you will achieve better performance using a direct fetch or retrieval from a Query with an Index.\nSee the SDK docs for more information.\n\nTwo changes in Couchbase Server 7.6 affect the maxTTL setting for collections:\n\nIn earlier versions, you could only set a collection’s maxTTL setting when creating the collection.\nYou can now change the maxTTL setting on a collection after creation.']","Couchbase Server 7.6 introduces Scoped Index Naming as an optional part of the WHERE clause in an SQL++ statement. This enhancement allows for more precise querying by specifying the scope of the index within the SQL++ statement. For more information, you can refer to the SEARCH function arguments in the documentation.","
+SQL++ language additions:
+
+OFFSET clause added to the DELETE statement. See DELETE.
+
+GROUP AS clause added to the GROUP BY clause. See GROUP BY Clause.
+
+FORMALIZE() function. See FORMALIZE().
+
+Multi-byte aware string functions. See String Functions.
+
+Support for sequences. See Sequence Operators.
+
+EXPLAIN FUNCTION statement. See EXPLAIN FUNCTION.
+",0.4166666666458333,0.5,0.9362216391190806,0.0,0.8100049281708948,0.4752285047699964
+6,What does setting a collection’s maxTTL to -1 do?,"['For details about setting expiration and maxTTL values, see Manage Expiration.\n\nExpiration Setting Priorities\n\nIn general, non-zero expiration set at a lower level take precedence over settings at a higher level—\u200bnon-zero expiration times set at a document level override a collection’s non-zero maxTTL settings, which in turn override maxTTL settings at the bucket level.\nThe three exceptions to this rule are:\n\nAs mentioned earlier, you cannot set a document’s expiration to be longer than a non-zero maxTTL setting of the document’s collection or bucket.\nIf you try to set the document’s expiration to be longer than its collection or bucket’s maxTTL setting, Couchbase Server uses the maxTTL setting instead.\n\nSetting a collection’s maxTTL to zero does not override the bucket’s maxTTL setting.\nInstead, setting the collection’s maxTTL to zero has it inherit the maxTTL setting from the bucket.\nYou can set the collection’s maxTTL setting to -1 to prevent the bucket’s maxTTL from setting a default expiration on the collection’s documents.\n\nSetting a document’s expiration to 0 does not prevent it from expiring if its collection or bucket has a maxTTL setting that’s greater than zero.\nThis behavior means you cannot prevent a document from expiring if its collection or bucket has a maxTTL setting that’s greater than zero.\n\nThe following table summarizes the interaction between a document’s expiration setting and the maxTTL settings of the collection and bucket that contain it.', 'Document Expiration Setting\nCollection maxTTL\nBucket maxTTL\nEffect\n\nUnset or 0\n\nUnset or 0\n\nUnset or 0\n\nDocument does not expire.\n\nUnset or 0\n\nUnset or 0\n\nmaxTTL = z (where z > 0)\n\nDocument expires in z seconds.\n\nUnset or 0\n\nmaxTTL = y (where y > 0)\n\nmaxTTL = any value\n\nDocument expires in y seconds.\n\nUnset or 0\n\nmaxTTL = -1\n\nmaxTTL = z  (where z > 0)\n\nDocument does not expire because the collection’s -1 setting overrides the bucket’s non-zero setting.\n\nexpiration = x (where x > 0)\n\nmaxTTL = unset, 0, or any value > x\n\nmaxTTL = unset, 0, or any value > x\n\nDocument expires in x seconds.\n\nexpiration = x (where x > 0)\n\nmaxTTL = y (where 0 < y < x)\n\nmaxTTL = any value\n\nDocument expires in y seconds because you cannot set document expiration to be longer than maxTTL.\n\nexpiration = x (where x > 0)\n\nUnset or 0\n\nmaxTTL = z (where 0 < z < x)\n\nDocument expires in z seconds because you cannot set document expiration to be longer than maxTTL.\n\nWhen maxTTL Changes Take Effect', 'You can also configure buckets and collections to automatically apply a default expiration\non the documents they contain.\nThe maxTTL parameter on collections and buckets sets the number of seconds a new or mutated document lasts before expiring.\nBy default, maxTTL is 0 for both buckets and collections, meaning that their documents do not automatically expire.\nThe maxTTL setting also imposes an upper limit on the expiration time you can explicitly set on an individual document in the bucket or collection.\nIf you try to set a document’s expiration to a period longer than the non-zero maxTTL setting, Couchbase Server sets the expiration to the maxTTL value.\n\nScopes do not support the maxTTL setting.\n\nBy default, when you set maxTTL on a collection or bucket, it’s applied every time you create or mutate a document.\nThis behavior means that Couchbase Server extends the document’s life every time you mutate it.\nThis works well for use cases such as maintaining user sessions where you want the document to exist for some time after its last change.\n\nYou can have Couchbase Server preserve the original expiration of the document when you mutate it.\nSee Mutation’s Effect on Expiration for an explanation.\n\nFor details about setting expiration and maxTTL values, see Manage Expiration.\n\nExpiration Setting Priorities', 'Document expires in z seconds because you cannot set document expiration to be longer than maxTTL.\n\nWhen maxTTL Changes Take Effect\n\nWhen you change the maxTTL setting of a bucket or collection, the change does not have an immediate effect on the documents it contains.\nThe maxTTL setting on a bucket or collection only has an effect when you create or mutate a document.\nAny existing expiration set on a document does not change, even if their duration is longer than the maxTTL setting.\nAlso, documents that are not set to expire do not automatically start expiring after you set a non-zero maxTTL setting.\nTo have the existing documents start expiring, you must mutate them.\n\nPost-Expiration Purging\n\nThe value you set a document’s expiration or a collection or bucket’s maxTTL is the number of seconds a document should exist.\nThe actual expiration value in the document is saved as a timestamp.\nThis timestamp is the time when you created or mutated the document plus the number of seconds it should exist.\nWhen the current time is later than the expiration timestamp, Couchbase Server deletes the document when one the following occurs:\n\nA query attempts to access it.\n\nThe expiry pager process runs.\n\nThe auto-compaction process runs.\nFor information about performing compaction with the Couchbase CLI, see bucket-compact; with Couchbase REST APIs, see Compaction API; with the Couchbase Server Web Console (as auto-compaction), see\nAuto-Compaction.']","Setting a collection’s maxTTL to -1 prevents the bucket’s maxTTL from setting a default expiration on the collection’s documents. This means that the collection will not inherit the bucket's maxTTL setting, and documents in the collection will not automatically expire based on the bucket's maxTTL.","Seting a collection’s maxTTL to -1 to prevent a bucket’s non-zero maxTTL setting from causing documents in the collection to expire automatically. This new setting is useful if you want most of the documents in a bucket to automatically expire, but want to prevent the documents in one or more collections from expiring by default.
+",0.999999999975,0.3333333333333333,0.9638629682605413,0.5,0.965508340737838,0.669948513755888
+7,How can I create a Capella cluster programmatically?,"['Couchbase Capella\n\nSelf-Managed Couchbase Server\n\nIf you haven’t already got a cluster set up, the easiest route is to sign up to a trial of Couchbase Capella,\nthen come back to this page.\nMake a note of the endpoint to connect to,\nand remember the credentials for the user that you set up.\n\nYou may want to look at one of the self-managed installation options:\n\nDeployment overview\n\nDocker Install\n\nCouchbase Autonomous Operator\n\nKubernetes\n\nOpenshift\n\nCloud Marketplace:\n\nAWS Marketplace\n\nAzure Marketplace\n\nGCP Marketplace\n\nPrerequisites\n\nThe Couchbase Python SDK aims to support Python versions in security or bug-fix (a.k.a. maintenance) status.\nIt requires Python 3.11 or later.\n\nDetails of all build dependencies are in the\nfull installation guide.\n\nThe code examples also assume:\n\nCouchbase Capella\n\nSelf-Managed Couchbase Server\n\nYou have signed up to Couchbase Capella.\n\nYou have created your own bucket, or loaded the Travel Sample dataset.\nNote, the Travel Sample dataset is installed automatically by the Capella free trial.\n\nA user is created with permissions to access the cluster (at least Application Access permissions).\nSee the Capella connection page for more details.', '# Connect options - authentication\nauth = PasswordAuthenticator(username, password)\n\n# get a reference to our cluster\noptions = ClusterOptions(auth)\n# Sets a pre-configured profile called ""wan_development"" to help avoid latency issues\n# when accessing Capella from a different Wide Area Network\n# or Availability Zone(e.g. your laptop).\noptions.apply_profile(\'wan_development\')\ncluster = Cluster.connect(f\'couchbases://{endpoint}\', options)\n\n# Wait until the cluster is ready for use.\ncluster.wait_until_ready(timedelta(seconds=35))\n\nNote, the client certificate for connecting to a Capella cluster is included in the SDK installation.\n\n# Update this to your cluster\nusername = ""Administrator""\npassword = ""password""\nbucket_name = ""travel-sample""\n# User Input ends here.\n\n# Connect options - authentication\nauth = PasswordAuthenticator(\n    username,\n    password,\n)\n\n# Get a reference to our cluster\n# NOTE: For non-TLS/SSL connection use \'couchbase://<your-ip-address>\' instead\ncluster = Cluster.connect(\'couchbases://your-ip\', ClusterOptions(auth))\n\n# Wait until the cluster is ready for use.\ncluster.wait_until_ready(timedelta(seconds=5))\n\nwait_until_ready is an optional call,\nbut it is good practice to use it.\nMaking connections, and opening resources such as buckets, is asynchronous\u2009—\u2009that is, the cluster.bucket call (below) returns immediately and proceeds in the background.\nwaitUntilReady ensures that the bucket resource is fully loaded before proceeding.', 'Get Started with the Capella Operational Management API\n\n    Capella Operational\n\n how-to\n\nTo get started with the Couchbase Capella Operational Management API, you must create an API key. An API key authenticates and authorizes you to access the Management API.\n\nThis page covers all changes for the Management API.\nThe Management API includes features for Capella Operational, Capella App Services, Operational Insights Capella, and AI Data Plane.\n\nThis page describes how to create and manage API keys for the Management API only.\n\nTo create an initial bootstrap API key to access the Management API, you must use the Capella UI.\nOnce you have created an initial bootstrap API key, you can use the Management API itself to create further API keys.\n\nUnderstand Management API Keys\n\nEach API key for the Management API has the following characteristics:\n\nAPI keys are associated with Couchbase Capella roles and permissions.\n\nEvery API key has an expiration date.\n\nEvery API key is associated with an allowed IP address list.\n\nOrganization Roles and Project Access\n\nEach API key is associated with 1 or more organization roles, which determine the privileges that the API key has within the organization.\nFor more information about organization roles, see Organization Roles.', 'Couchbase Capella uses Roles to control user access to cluster resources.\nFor the purposes of this guide, you can use the Organization Owner role automatically assigned to your account during installation of the Capella cluster.\nIn production, Couchbase strongly recommends setting up users with more granular access roles as a best practice for data security.\n\nCouchbase Server is installed and accessible locally.\n\nYou have created your own bucket, or loaded the Travel Sample dataset using the Web interface.\n\nA user is created with permissions to access your cluster (at least Application Access permissions).\nSee Manage Users, Groups and Roles for more details.\n\nCouchbase Server uses Role-Based Access Control (RBAC) to control access to cluster resources.\nIn this guide we suggest using the Full Admin role created during setup of your local Couchbase Server cluster.\nIn production, Couchbase strongly recommends setting up users with more granular access roles as a best practice for data security.\n\nInstallation\n\nGiven the above prerequisites, create a virtual environment and use pip to install the SDK:\n\n$ python3 -m venv .venv\n$ source .venv/bin/activate\n$ python -m pip install couchbase\n\nOn Windows, activate it with .venv\\Scripts\\activate instead.\n\nDetails of all build dependencies and platform variations are in the\nfull installation guide.\nThe compatibility guide lists compatible OSs and Python versions.\n\nIDE Plugins']","To create a Couchbase Capella cluster programmatically, you can use the Capella Operational Management API. Here are the general steps you need to follow:
+
+1. **Create an API Key**: First, you need to create an API key using the Capella UI. This key will authenticate and authorize your access to the Management API.
+
+2. **Use the Management API**: Once you have your API key, you can use the Management API to create and manage clusters. The API provides various endpoints for cluster operations, including creating a new cluster.
+
+3. **Set API Key Permissions**: Ensure that your API key has the necessary permissions and roles to create clusters. This typically involves associating the key with appropriate organization roles.
+
+4. **Make API Requests**: Use the API key to make HTTP requests to the Management API endpoints to create a cluster. You will need to provide necessary details such as cluster configuration, node specifications, and other settings as required by the API.
+
+For detailed instructions and API endpoint documentation, refer to the Couchbase Capella documentation on the Management API.","
+In order to create a Capella cluster programmatically, you need to use the Capella Management API. You can call the following endpoint to create a cluster:
+Create a POST request to the following endpoint https://cloudapi.cloud.couchbase.com/v4/organizations/{organizationId}/projects/{projectId}/clusters using the follwoing JSON payload:
+{
+  ""name"": ""Test-Cluster-5"",
+  ""description"": ""My first test GCP cluster."",
+  ""cloudProvider"": {
+    ""type"": ""gcp"",
+    ""region"": ""us-east1"",
+    ""cidr"": ""10.1.30.0/23""
+  },
+  ""couchbaseServer"": {
+    ""version"": ""7.2""
+  },
+  ""serviceGroups"": [
+    {
+      ""node"": {
+        ""compute"": {
+          ""cpu"": 4,
+          ""ram"": 16
+        },
+        ""disk"": {
+          ""storage"": 64,
+          ""type"": ""pd-ssd""
+        }
+      },
+      ""numOfNodes"": 3,
+      ""services"": [
+        ""data"",
+        ""query"",
+        ""index"",
+        ""search""
+      ]
+    }
+  ],
+  ""availability"": {
+    ""type"": ""single""
+  },
+  ""support"": {
+    ""plan"": ""basic"",
+    ""timezone"": ""ET""
+  }
+}
+",0.0,0.8181818181818182,0.9566443505297464,0.6666666666666666,0.8861494603790704,0.7840373650947677
+8,How can I create a Vector Search index quickly in Capella?,"['Create a Search Vector Index in Quick Mode\n\n    Capella Operational\n\n how-to\n\nUse Quick Mode to create a Search Vector Index in Couchbase Capella.\n\nQuick Mode works best when you need to create a basic Search index to start testing and prototyping with the Search Service.\nYou must use Advanced Mode to have greater control over how the Search Service returns such results, such as changing your analyzer.\n\nFor more information about how to create a Search index in Advanced Mode, see Create a Search Index with the Capella UI.\n\nSearch Vector Indexes can include all the same features and settings as a Search index.\nFor more information about Search indexes, see the Search documentation.\n\nYou must create a Search Vector Index before you can run a search that supports vector comparisons.\n\nPrerequisites\n\nYou have the Search Service enabled on a node in your operational cluster.\nFor more information about how to change Services on your operational cluster, see Modify a Paid Cluster.\n\nYou have a bucket with scopes and collections in your operational cluster.\nFor more information, see Manage Buckets.\n\nYou have documents in a keyspace inside your bucket that contain vector embeddings.\nEmbeddings can be an array of floats or a base64 encoded string.\n\nYou can import a sample dataset to use with the procedure or examples on this page.\n\nGo to Data Tools\xa0 Import from your cluster and import the color-vector-sample sample data.\n\nYou have logged in to the Couchbase Capella UI.\n\nProcedure', 'You have logged in to the Couchbase Capella UI.\n\nProcedure\n\nTo create a Search Vector Index in Capella:\n\nIn the navigation breadcrumbs in the Capella UI, do 1 of the following:\n\nClick your organization name and go to Operational.\n\nClick your current project name or search for a project and go to Operational.\n\nExpand the cluster breadcrumb and search for a cluster.\n\nSelect the cluster where you want to create a Search Vector Index.\n\nDo 1 of the following:\n\nUse the Vector Index creation flow.\n\nUse the Search creation flow.\n\nIf you use the Vector Index creation flow, you cannot add fields other than vector fields to your index during your initial index creation.\n\nCreate a Search Vector Index from Vector Indexes\n\nTo use the Vector Indexes creation flow to create a new Search Vector Index:\n\nGo to Data Tools\xa0 Vector Indexes.\n\nOn the Vector Indexes page, click + Create Vector Index.\n\nClick Search Vector Index.\n\nIn the Index Name field, enter a name for the Search Vector Index.\n\nYour index name must start with an alphabetic character (a-z or A-Z). It can only contain alphanumeric characters (a-z, A-Z, or 0-9), hyphens (-), or underscores (_).\n\nFor Couchbase Server version 7.6 and later, your index name must be unique inside your selected bucket and scope. You cannot have 2 indexes with the same name inside the same bucket and scope.\n\nIn the Bucket and Scope lists, choose the bucket and scope where you want to create your Search Vector index.', 'In the Optimized for list, choose whether the Search Service should optimize Search queries for accuracy (recall) or speed (latency).\n\nFor more information, see Field Type Mapping Options.\n\nSelect Include in search results.\n\nClick Add To Index.\n\n(Optional) Add additional collections or child field type mappings to your index.\n\nFor example, you could add the text field that you used to generate your vector embeddings.\nFor more information, see Add Type Mappings and Mappings.\n\nClick Create Index.\n\nExample: Creating a Search Vector Index for Vector Search Query Examples\n\nIf you want to use the sample dataset for the examples in Run a Vector Search with the Capella UI and Run a Vector Search with a Couchbase SDK, then you can import the following Search index definition into Capella UI:', 'Vector Search\n\nVector Search from the SDK, to enable AI integration, semantic search, and use of RAG frameworks.\n\nVector Search has been available in Couchbase Capella Operational and self-managed Server since version 7.6, using the Couchbase Search Service.\nVersion 8.0 introduces vector query using Global Secondary Indexes (GSI), the Query Service index\u2009—\u2009using either a fast Hyperscale index, or a composite index to combine scalar queries with semantic search.\n\nFor fast and scalable vector queries, use one of the above two GSI choices\u2009—\u2009detailed in the next section.\nIf you don’t require the speed and scale of vector query with GSI, or need to combine vector, geo-spatial search, range search, and traditional fuzzy text searches, then consider Vector Search With the Search Service.\n\nVector Search With the Query Service and GSI\n\nFrom the SDK, a vector query using GSI is the same as any other query.\nHowever, you will need to build one or more indexes.\n\nPrerequisites\n\nCouchbase Server 8.0.0 or newer\u2009—\u2009or a recent Capella instance.\n\nYour chosen vector index\u2009—\u2009hyperscale or composite.\n\nYou will need to refer to the Use Vector Indexes for AI Applications pages for a full discussion of using Vector Indexes with Vector Queries.\nIn particular, you will need to create a Vector Index.\n\nExamples\n\nThe Use Vector Indexes for AI Applications pages contain examples using both hyperscale and compound indexes.\n\nHere is the Hyperscale Index example,\nwrapped inside the Python SDK Query API.']","To create a Search Vector Index quickly in Couchbase Capella, you can use the Quick Mode. Here’s how you can do it:
+
+1. Log in to the Couchbase Capella UI.
+2. Navigate to your organization and go to Operational.
+3. Select the cluster where you want to create the Search Vector Index.
+4. Go to Data Tools and select Vector Indexes.
+5. Click on ""+ Create Vector Index.""
+6. Choose ""Search Vector Index.""
+7. Enter a name for your Search Vector Index in the Index Name field. Ensure it starts with an alphabetic character and contains only alphanumeric characters, hyphens, or underscores.
+8. Select the Bucket and Scope where you want to create the index.
+9. Choose whether to optimize Search queries for accuracy (recall) or speed (latency) in the Optimized for list.
+10. Select ""Include in search results.""
+11. Click ""Add To Index.""
+12. Optionally, add additional collections or child field type mappings to your index.
+13. Click ""Create Index.""
+
+This process will create a basic Search Vector Index that you can use for testing and prototyping with the Search Service.","
+To create a Vector Search index with Quick Mode in Capella:
+
+On the Operational Clusters page, select the cluster where you want to create a Search index.
+
+Go to Data Tools  Search.
+
+Click Create Search Index.
+
+By default, Quick Mode should be on.
+
+In the Index Name field, enter a name for the Vector Search index.
+
+Your index name must start with an alphabetic character (a-z or A-Z). It can only contain alphanumeric characters (a-z, A-Z, or 0-9), hyphens (-), or underscores (_).
+
+For Couchbase Server version 7.6 and later, your index name must be unique inside your selected bucket and scope. You cannot have 2 indexes with the same name inside the same bucket and scope.
+
+Under Type Mappings, in the Bucket list, select the bucket that contains the documents you want to include in your index.
+
+In the Scope list, select the scope that contains these documents.
+
+Expand the collection that contains these documents.
+
+In your document schema, select the child field that contains your vector embeddings.
+
+Configure the options for the child field as follows:
+
+In the Type list, select one of the following:
+
+If your child field contains vector embeddings as an array, click vector.
+
+Vector embeddings formatted as arrays appear as {field-name} [ number ] in the Capella Quick Mode editor.
+
+(Couchbase Server version 7.6.2 or later) If your child field contains vector embeddings formatted as a base64 encoded string, click vector_base64.
+
+Vector embeddings formatted as base64 strings appear as {field-name} [ string ] in the Capella Quick Mode editor.
+
+In the Dimension field, check that the value matches the total number of elements in your vector embeddings array.
+
+The Search Service supports arrays up to 2048 elements. Capella automatically fills in the dimension value for your selected child field when you choose the vector or vector_base64 type.
+
+In the Similarity metric list, choose the method to use to calculate the similarity between search term and Search index vectors.
+
+For more information, see Quick Field Type Mapping Options.
+
+In the Optimized for list, choose whether the Search Service should optimize Search queries for accuracy (recall) or speed (latency).
+
+For more information, see Quick Field Type Mapping Options.
+
+Select Index.
+
+Click Submit.
+
+(Optional) Add additional collections or child field type mappings to your index.
+
+For example, you could add the text field that you used to generate your vector embeddings.
+
+Click Create Index.
+
+",0.999999999975,1.0,0.9611293830349789,1.0,0.9532450589800665,0.9883112647450166
+9,How can I import CSV documents into my Couchbase cluster?,"['cbimport csv\n\nImports CSV data into Couchbase\n\nSYNOPSIS\n\ncbimport csv [--cluster <url>] [--bucket <bucket_name>] [--dataset <path>]\n             [--username <username>] [--password <password>] [--client-cert <path>]\n             [--client-cert-password <password>] [--client-key <path>]\n             [--client-key-password <password>] [--generate-key <key_expr>]\n             [--limit-rows <num>] [--skip-rows <num>] [--field-separator <char>]\n             [--cacert <path>] [--no-ssl-verify] [--threads <num>]\n             [--error-log <path>] [--log-file <path>] [--verbose]\n             [--field-delimiter <char>] [--generator-delimiter <char>]\n             [--ignore-fields <fields>]\n             [--scope-collection-exp <scope_collection_expression>]\n\nDESCRIPTION\n\nImports CSV and other forms of separated value type data into Couchbase. By\ndefault data files should contain comma separated values, but if for example you\nare importing data that is tab separated you can use the --field-separator flag\nto specify that tabs are used instead of commas.\n\nThe cbimport command also supports custom key-generation for each document in\nthe imported file. Key generation is done with a combination of pre-existing\nfields in a document and custom generator functions supplied by cbimport. See\nthe KEY GENERATORS section below for details about key generators.\n\nOPTIONS\n\nBelow are a list of required and optional parameters for the cbimport-csv\ncommand.\n\nRequired\n\n-c,--cluster <url>', 'To import data from /data/people.tsv using a key containing the fname column\nand the UUID generator the following command would be run.\n\n$ cbimport csv -c couchbase://127.0.0.1 -u Administrator -p password \\\n -b default -d file:///data/people.tsv --field-separator $_\\t_ \\\n -g key::%fname%::#UUID# -t 4\n\nTo import data from /data/list.csv using a key containing the ""name"" column and\nthen a unique id separated by a # we could use the --generator-delimiter flag\nto avoid escaping the # sign. An example would be:\n\n$ cbimport csv -c couchbase://127.0.0.1 -u Administrator -p password \\\n -b default -d file:///data/list.csv --generator-delimiter \'£\' \\\n-g key::%name%#£UUID£ -t 4\n\nIf the dataset in not available on the local machine where the command is run,\nbut is available via an HTTP URL we can still import the data using cbimport. If\nwe assume that the data is located at http://data.org/people.csv then we can\nimport the data with the command below.\n\n$ cbimport csv -c couchbase://127.0.0.1 -u Administrator -p password \\\n -b default -d http://data.org/people.csv -g key::%fname%::#UUID# -t 4 \\\n --http-cache-directory /tmp\n\nIf the CSV dataset contains information which would allow importing into\nscopes/collections then an command like the one below could be used.\n\nproduct, stock, type, subtype\napple, 100, produce, fruit\n\n$ cbimport csv -c couchbase://127.0.0.1 -u Administrator -p password\n -b default -d file://data/list.csv -g %product%\n --scope-collection-exp %type%.%subtype%', 'This command would place the row into the fruit collection inside the\nproduce scope.\n\nDISCUSSION\n\nThe cbimport-csv command is used to quickly import data from various files\ncontaining CSV, TSV or other separated format data. While importing CSV the\ncbimport command only utilizes a single reader. As a result importing large\ndataset may benefit from being partitioned into multiple files and running a\nseparate cbimport process on each file.\n\nENVIRONMENT AND CONFIGURATION VARIABLES\n\nCB_CLUSTER\n\nSpecifies the hostname of the Couchbase cluster to connect to. If the\nhostname is supplied as a command line argument then this value is\noverridden.\n\nCB_USERNAME\n\nSpecifies the username for authentication to a Couchbase cluster. If the\nusername is supplied as a command line argument then this value is\noverridden.\n\nCB_PASSWORD\n\nSpecifies the password for authentication to a Couchbase cluster. If the\npassword is supplied as a command line argument then this value is\noverridden.\n\nCB_CLIENT_CERT\n\nThe path to a client certificate used to authenticate when connecting to a\ncluster. May be supplied with CB_CLIENT_KEY as an alternative to the\nCB_USERNAME and CB_PASSWORD variables. See the CERTIFICATE AUTHENTICATION (MTLS AUTHENTICATION)\nsection for more information.\n\nCB_CLIENT_CERT_PASSWORD', ""SCOPE/COLLECTION PARSER\n\nScope/collection parsers are used in order to determine which scope/collection\nto insert documents into. There are currently two supported parsers text/field.\n\nGiven the CSV dataset:\n\n product, stock, type, subtype\napple, 100, produce, fruit\n\nScope/collection expression:\n\n--scope-collection-exp %type%.%subtype%\n\nThe row would be inserted into the 'fruit' collection inside the 'produce'\nscope.\n\nGiven the CSV dataset:\n\nfname,age\nalice,40\nbarry,36\n\nScope/collection expression:\n\n--scope-collection-exp uk.manchester\n\nIn this case, no fields in the row will be used to determine the scope or\ncollection; all the rows would be inserted into the 'manchester' collection\ninside the 'uk' scope.\n\nThere is nothing stopping the mixture of text/field expressions the following\nare all valid expressions.\n\nuk.%city%\nuk.%city%-5\n%country%.%city%::%town%\n\nEXAMPLES\n\nIn the examples below we will show examples for importing data from the files\nbelow.\n\n./data/people.csv\n\n  fname,age\n  alice,40\n  barry,36\n\n./data/people.tsv\n\n  fname  age\n  alice  40\n  barry  36\n\nTo import data from /data/people.csv using a key containing the fname column\nand utilizing 4 threads the following command can be run.\n\n$ cbimport csv -c couchbase://127.0.0.1 -u Administrator -p password \\\n -b default -d file:///data/people.csv -g key::%fname% -t 4\n\nTo import data from /data/people.tsv using a key containing the fname column\nand the UUID generator the following command would be run.""]","You can import CSV documents into your Couchbase cluster using the `cbimport csv` command. Here's a basic example of how to use it:
+
+```bash
+cbimport csv -c couchbase://127.0.0.1 -u Administrator -p password \
+ -b default -d file:///path/to/your/data.csv -g key::%your_key_column% -t 4
+```
+
+In this command:
+- `-c` specifies the Couchbase cluster URL.
+- `-u` and `-p` are used for authentication with your username and password.
+- `-b` specifies the bucket name where the data will be imported.
+- `-d` specifies the path to your CSV file.
+- `-g` is used to generate a key for each document using a column from your CSV file.
+- `-t` specifies the number of threads to use for the import process.
+
+You can also customize the import process with additional options like `--field-separator` if your data uses a separator other than a comma, or `--scope-collection-exp` to specify scopes and collections.","
+cbimport can be used to import CSV and other forms of separated value type data into Couchbase. By default data files should contain comma separated values, but if for example you are importing data that is tab separated you can use the --field-separator flag to specify that tabs are used instead of commas.
+
+The cbimport command also supports custom key-generation for each document in the imported file. Key generation is done with a combination of pre-existing fields in a document and custom generator functions supplied by cbimport.
+Usage
+cbimport csv [--cluster <url>] [--bucket <bucket_name>] [--dataset <path>]
+             [--username <username>] [--password <password>] [--client-cert <path>]
+             [--client-cert-password <password>] [--client-key <path>]
+             [--client-key-password <password>] [--generate-key <key_expr>]
+             [--limit-rows <num>] [--skip-rows <num>] [--field-separator <char>]
+             [--cacert <path>] [--no-ssl-verify] [--threads <num>]
+             [--error-log <path>] [--log-file <path>] [--verbose]
+             [--field-delimiter <char>] [--generator-delimiter <char>]
+             [--ignore-fields <fields>]
+             [--scope-collection-exp <scope_collection_expression>]
+",0.999999999975,1.0,0.9999986413840386,1.0,0.9192876209859919,0.979821905246498

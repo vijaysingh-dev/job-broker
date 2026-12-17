@@ -1,3 +1,5 @@
+#!/usr/bin/env python
+
 """Evaluate retrieval on the labelled questions.
 
     python eval_retrieval.py                      # hybrid (BM25 + embeddings)
